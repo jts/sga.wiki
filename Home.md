@@ -14,4 +14,4 @@ Detail usage information for each command is printed from the --help option. For
   sga index --help
 ```
 
-Put together, the commands form an assembly pipeline. See the example workflow.
+Put together, the commands form an assembly pipeline. See the [[example workflow]].
