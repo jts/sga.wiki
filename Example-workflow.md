@@ -1,8 +1,8 @@
-This page is an example of an assembly workflow using SGA, starting from raw reads and ending in a set contigs.
+This page is an example of an assembly workflow using sga, starting from raw reads and ending in a set of contigs.
 
-For this example, we wil assume we have a set of 100bp sequence reads with 1% sequencing errors in a file called ```reads.fastq```. 
+For this example, we assume we have a set of 100bp sequence reads with 1% sequencing errors in a file called ```reads.fastq```. 
 
-First, we must preprocess the data to remove any uncalled bases ('N' or '.'). We can optionally filter out or trim low quality reads. In this example we will filter out any reads with more than 3 very low quality bases using the '-f 4' option. 
+First, we preprocess the data to remove any uncalled bases ('N' or '.'). We can optionally filter out or trim low quality reads. In this example we filter out any reads with more than 3 very low quality bases using the '-f 4' option. 
 
 ```bash
 sga preprocess -f 4 reads.fastq > reads.pp.fastq
@@ -20,7 +20,7 @@ Next, we can optionally remove PCR/optical duplicates in our data set using the 
 sga rmdup -e 0.02 -t 4 reads.pp.fastq
 ```
 
-The ```-e 0.02``` parameter indicates we consider two sequences to be duplicates if their sequences differ by less than 2%. The ```-t 4``` parameter indicates we should use four threads to perform the computation. The non-duplicate reads are placed in reads.pp.rmdup.fa by default. The index files (*.bwt, *.rbwt, *.sai, *.rsai) are re-generated automatically so the ```index``` step does not need to be re-run.
+The ```-e 0.02``` parameter indicates we consider two sequences to be duplicates if their sequences differ by less than 2%. The ```-t 4``` parameter indicates we should use four threads to perform the computation. The non-duplicate reads are placed in ```reads.pp.rmdup.fa``` by default. The index files are re-generated automatically so the ```index``` step does not need to be re-run.
 
 Next, we correct sequencing errors in our reads:
 
@@ -28,7 +28,7 @@ Next, we correct sequencing errors in our reads:
 sga correct -m 55 -e 0.05 -l 16 -t 4 reads.pp.rmdup.fa
 ```
 
-Here we have required an overlap of at least 55bp (```-m```) and an edit distance of no more than 5% (```-e```) to consider two reads to be overlapping. The ```-l``` parameter speds up the computation by requiring 16bp of exact match between overlapping reads. The corrected reads are written to ```reads.pp.rmdup.ec.fa```.
+Here we required an overlap of at least 55bp (```-m```) and an edit distance of no more than 5% (```-e```) to consider two reads to be overlapping. The ```-l``` parameter speeds up the computation by requiring 16bp of exact match between overlapping reads. The corrected reads are written to ```reads.pp.rmdup.ec.fa```.
 
 After correction, we need to index the corrected reads:
 
