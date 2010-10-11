@@ -1,5 +1,6 @@
 SGA is implemented as a set of subcommands. The main subcommands are:
 
+* preprocess - Prepare a set of sequence reads for assembly
 * index - Build the FM index for a set of sequence reads
 * merge - Merge two indices together. This can be used to build a distributed indexing pipeline.
 * overlap - Find overlaps between reads to construct a string graph
@@ -7,4 +8,10 @@ SGA is implemented as a set of subcommands. The main subcommands are:
 * rmdup - Remove duplicate sequences
 * assemble - Construct contigs from a string graph
 
-Together these commands can be used as a pipeline for sequence assembly. See the example workflow
+Detail usage information for each command is printed from the --help option. For example, this command will print the options for the index subprogram:
+
+```bash
+  sga index --help
+```
+
+Put together, the commands form an assembly pipeline. See the example workflow.
