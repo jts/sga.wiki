@@ -45,7 +45,7 @@ sga overlap -m 55 -t 4 reads.pp.rmdup.ec.fa
 Finally we can assemble the reads into contigs:
 
 ``` bash
-sga assemble -t 10 -b 5 -r 20 reads.pp.rmdup.ec.asqg.gz
+sga assemble -x 10 -b 5 -r 20 reads.pp.rmdup.ec.asqg.gz
 ```
 
-The ```-t 10``` option indicates 10 rounds of dead-end clipping should be performed and ```-b 5``` indicates 5 rounds of bubble popping should be performed. The ```-r 20``` option resolves small repeats found at the end of reads by removing edges when the two linked reads both have an overlap that is 20bp longer than the repetitive edge. The final output is placed in ```contigs.fa```
+The ```-x 10``` option indicates 10 rounds of dead-end clipping should be performed and ```-b 5``` indicates 5 rounds of bubble popping should be performed. The ```-r 20``` option resolves small repeats found at the end of reads by removing edges when the two linked reads both have an overlap that is 20bp longer than the repetitive edge. The final output is placed in ```contigs.fa```
