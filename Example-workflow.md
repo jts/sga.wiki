@@ -36,7 +36,7 @@ After correction, we need to index the corrected reads:
 sga index reads.pp.rmdup.ec.fa
 ```
 
-We can filter out possible chimeric reads by requiring that every k-mer in a read has a k-mer (k=27 by default) that is present at least twice in the data set. This can improve the assembly continuity.
+We can filter out possible chimeric reads by requiring that every k-mer in a read (k=27 by default) is present at least twice in the data set. This can improve the assembly continuity.
 
 ```bash
 sga qc -x 2 -t 4 reads.pp.rmdup.ec.fa
