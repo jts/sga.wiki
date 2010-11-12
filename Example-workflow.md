@@ -36,10 +36,16 @@ After correction, we need to index the corrected reads:
 sga index reads.pp.rmdup.ec.fa
 ```
 
+We can filter out possible chimeric reads by requiring that every k-mer in a read has a k-mer (k=27 by default) that is present at least twice in the data set. This can improve the assembly continuity.
+
+```
+sga qc -x 2 -t 4 reads.pp.rmdup.ec.fa
+```
+ 
 Now, we can construct the ASQG file which represents the string graph using the overlap command:
 
 ``` bash
-sga overlap -m 55 -t 4 reads.pp.rmdup.ec.fa
+sga overlap -m 55 -t 4 reads.pp.rmdup.ec.qcpass.fa
 ```
 
 Finally we can assemble the reads into contigs:
