@@ -18,10 +18,9 @@ The ```-d 2000000``` option indicates we want to build the index 2 million reads
 Next, we can optionally remove PCR/optical duplicates in our data set using the ```rmdup``` command. In sequencing runs with high levels of contamination (primers, mitochrondrial sequence, etc) this can substantially improve the running time of the subsequent steps.
 
 ```bash
-sga rmdup -e 0.02 -t 4 reads.pp.fastq
+sga rmdup -t 4 reads.pp.fastq
 ```
-
-The ```-e 0.02``` parameter indicates we consider two sequences to be duplicates if their sequences differ by less than 2%. The ```-t 4``` parameter indicates we should use four threads to perform the computation. The non-duplicate reads are placed in ```reads.pp.rmdup.fa``` by default. The index files are re-generated automatically so the ```index``` step does not need to be re-run.
+The ```-t 4``` parameter indicates we should use four threads to perform the computation. The non-duplicate reads are placed in ```reads.pp.rmdup.fa``` by default. The index files are re-generated automatically so the ```index``` step does not need to be re-run.
 
 Next, we correct sequencing errors in our reads:
 
