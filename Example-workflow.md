@@ -11,8 +11,9 @@ sga preprocess -f 4 reads.fastq > reads.pp.fastq
 Next, we build the FM-index for our reads:
 
 ```bash
-sga index reads.pp.fastq
+sga index -d 2000000 -t 4 reads.pp.fastq
 ```
+The ```-d 2000000``` option indicates we want to build the index 2 million reads at a time. This greatly lowers the memory usage for very large data sets. For reference, 2 million 100bp reads requires around 2GB of memory to index.
 
 Next, we can optionally remove PCR/optical duplicates in our data set using the ```rmdup``` command. In sequencing runs with high levels of contamination (primers, mitochrondrial sequence, etc) this can substantially improve the running time of the subsequent steps.
 
