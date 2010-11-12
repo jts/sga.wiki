@@ -25,10 +25,10 @@ The ```-e 0.02``` parameter indicates we consider two sequences to be duplicates
 Next, we correct sequencing errors in our reads:
 
 ```bash
-sga correct -m 55 -e 0.05 -l 16 -t 4 reads.pp.rmdup.fa
+sga correct -m 55 -e 0.05 -l 16 -r 5 -t 4 reads.pp.rmdup.fa
 ```
 
-Here we required an overlap of at least 55bp (```-m```) and an edit distance of no more than 5% (```-e```) to consider two reads to be overlapping. The ```-l``` parameter speeds up the computation by requiring 16bp of exact match between overlapping reads. The corrected reads are written to ```reads.pp.rmdup.ec.fa```.
+Here we required an overlap of at least 55bp (```-m```) and an edit distance of no more than 5% (```-e```) to consider two reads to be overlapping. The ```-l``` parameter speeds up the computation by requiring 16bp of exact match between overlapping reads. The ```-r``` parameter will iteratively correct very bad reads with up to 5 rounds of correction. The corrected reads are written to ```reads.pp.rmdup.ec.fa```.
 
 After correction, we need to index the corrected reads:
 
