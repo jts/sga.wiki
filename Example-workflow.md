@@ -18,10 +18,10 @@ The ```-d 2000000``` option indicates we want to build the index 2 million reads
 Next, we correct sequencing errors in our reads:
 
 ```bash
-sga correct -k 25 -i 10 -t 4 reads.pp.fastq
+sga correct -k 31 -i 10 -t 4 reads.pp.fastq
 ```
 
-Here we used a k-mer of size 25 (-k 25) and corrected up to 10 errors in the reads (-i 10). Multithreading was enabled with the -t 4 parameter. The corrected reads are written to ```reads.pp.ec.fa```.
+Here we used a k-mer of size 31 (-k 31) and corrected up to 10 errors in the reads (-i 10). Multithreading was enabled with the -t 4 parameter. The corrected reads are written to ```reads.pp.ec.fa```.
 
 After correction, we need to index the corrected reads:
 
@@ -32,7 +32,7 @@ sga index reads.pp.ec.fa
 We can filter out possible chimeric reads by requiring that every k-mer in a read (k=27 by default) is present at least twice in the data set. This can improve the assembly continuity.
 
 ```bash
-sga qc -x 2 -t 4 reads.pp.rmdup.ec.fa
+sga qc -x 2 -t 4 reads.pp.ec.fa
 ```
 
 We need to remove duplicated reads before constructing the string graph. This is performed with the ```rmdup``` command:
