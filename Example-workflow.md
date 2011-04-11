@@ -15,25 +15,18 @@ sga index -d 2000000 -t 4 reads.pp.fastq
 ```
 The ```-d 2000000``` option indicates we want to build the index 2 million reads at a time. This greatly lowers the memory usage for very large data sets. For reference, 2 million 100bp reads requires around 2GB of memory to index.
 
-Next, we can optionally remove PCR/optical duplicates in our data set using the ```rmdup``` command. In sequencing runs with high levels of contamination (primers, mitochrondrial sequence, etc) this can substantially improve the running time of the subsequent steps.
-
-```bash
-sga rmdup -t 4 reads.pp.fastq
-```
-The ```-t 4``` parameter indicates we should use four threads to perform the computation. The non-duplicate reads are placed in ```reads.pp.rmdup.fa``` by default. The index files are re-generated automatically so the ```index``` step does not need to be re-run.
-
 Next, we correct sequencing errors in our reads:
 
 ```bash
-sga correct -m 55 -e 0.05 -l 16 -r 5 -t 4 reads.pp.rmdup.fa
+sga correct -k 25 -i 10 -t 4 reads.pp.fastq
 ```
 
-Here we required an overlap of at least 55bp (```-m```) and an edit distance of no more than 5% (```-e```) to consider two reads to be overlapping. The ```-l``` parameter speeds up the computation by requiring 16bp of exact match between overlapping reads. The ```-r``` parameter will iteratively correct very bad reads with up to 5 rounds of correction. The corrected reads are written to ```reads.pp.rmdup.ec.fa```.
+Here we used a k-mer of size 25 (-k 25) and corrected up to 10 errors in the reads (-i 10). Multithreading was enabled with the -t 4 parameter. The corrected reads are written to ```reads.pp.ec.fa```.
 
 After correction, we need to index the corrected reads:
 
 ```bash
-sga index reads.pp.rmdup.ec.fa
+sga index reads.pp.ec.fa
 ```
 
 We can filter out possible chimeric reads by requiring that every k-mer in a read (k=27 by default) is present at least twice in the data set. This can improve the assembly continuity.
@@ -41,11 +34,17 @@ We can filter out possible chimeric reads by requiring that every k-mer in a rea
 ```bash
 sga qc -x 2 -t 4 reads.pp.rmdup.ec.fa
 ```
- 
-Now, we can construct the ASQG file which represents the string graph using the overlap command:
+
+We need to remove duplicated reads before constructing the string graph. This is performed with the ```rmdup``` command:
+
+```
+sga rmdup -t 4 reads.pp.ec.qcpass.fa
+```
+
+Now we can construct the ASQG file which represents the string graph using the overlap command:
 
 ``` bash
-sga overlap -m 55 -t 4 reads.pp.rmdup.ec.qcpass.fa
+sga overlap -m 55 -t 4 reads.pp.ec.qcpass.rmdup.fa
 ```
 
 Finally we can assemble the reads into contigs:
