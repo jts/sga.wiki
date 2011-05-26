@@ -18,4 +18,4 @@ Detail usage information for each command is printed from the --help option. For
 Example pages:
 
 * [[Distributed construction of an FM index from multiple input files]]
-* [[example workflow]]
+* [[Example assembly workflow]]
