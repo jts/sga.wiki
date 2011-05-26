@@ -15,6 +15,7 @@ Detail usage information for each command is printed from the --help option. For
   sga index --help
 ```
 
-Example pages
+Example pages:
+
 * [[Distributed construction of an FM index from multiple input files]]
-* [[example workflow]].
+* [[example workflow]]
