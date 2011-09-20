@@ -15,3 +15,7 @@
 4. **The genome I want to assemble has high heterozygosity.**
 
     The default parameters for sga assemble are very conservative and will not aggressively remove variation from the string graph. You should tweak the parameters listed in the "Variation removal" section of sga assemble --help
+
+5. **Where can I get further help or advice?**
+
+    There is a mailing list/google group for sga. You can sign up [here] (http://groups.google.com/group/sga-users)
