@@ -16,6 +16,10 @@
 
     The default parameters for sga assemble are very conservative and will not aggressively remove variation from the string graph. You should tweak the parameters listed in the "Variation removal" section of sga assemble --help
 
-5. **Where can I get further help or advice?**
+5. **I want to assemble a very large genome. How do I efficiently index the reads?**
+
+    See this [page](https://github.com/jts/sga/wiki/Distributed-construction-of-an-FM-index-from-multiple-input-files) which describes the construction algorithm for large data sets. See the [example human genome assembly] (https://github.com/jts/sga/blob/master/src/examples/sga-human-NA12878.txt) for a complete pipeline that can be run on a compute cluster.
+ 
+6. **Where can I get further help or advice?**
 
     There is a mailing list/google group for sga. You can sign up [here] (http://groups.google.com/group/sga-users)
