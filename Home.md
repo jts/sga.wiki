@@ -1,4 +1,8 @@
-SGA is implemented as a set of subcommands. The main subcommands are:
+SGA is a _de novo_ assembler designed to assemble large genomes from high coverage short read data. It is designed as a modular set of programs, which are used to form an assembly pipeline. A description of the SGA design is found here. 
+
+When first learning SGA, it is highly recommended to run one of the example assemblies from the [src/examples](https://github.com/jts/sga/tree/master/src/examples) directory to become familiar with the flow of data through the program. A page containing frequently asked questions can be found [here](https://github.com/jts/sga/wiki/FAQ).
+
+The major subcommands of SGA are:
 
 * ```preprocess``` - Prepare a set of sequence reads for assembly
 * ```index``` - Build the FM index for a set of sequence reads
@@ -14,8 +18,3 @@ Detail usage information for each command is printed from the --help option. For
 ```bash
   sga index --help
 ```
-
-Example pages:
-
-* [[Distributed construction of an FM index from multiple input files]]
-* [[Example assembly workflow]]
