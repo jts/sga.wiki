@@ -29,8 +29,10 @@ Finally, you can perform the scaffolding:
 
 ```
 sga scaffold -m 200 -a contigs.astat --pe lib.fragment.400bp.de --mate lib.fragment.3kb.de --mate lib.fragment.8kb.de -o multiple.libs.scaf contigs.fa
-sga scaffold2fasta --write-unplaced -m 200 -o scaffolds.fa --use-overlap -f contigs.fa multiple.libs.scaf
+sga scaffold2fasta --write-unplaced -m 200 -o scaffolds.fa --use-overlap -a final-contigs.asqg.gz multiple.libs.scaf
 ```
+
+If you are scaffolding contigs that were not produced by `sga assemble`, you can replace `-a final-contigs.asqg.gz` with `-f contigs.fa` in the final `sga scaffold2fasta` step.
 
 ## Warnings
 
