@@ -28,7 +28,7 @@ sga-astat.py -m 200 lib.fragment.400bp.refsort.bam > contigs.astat
 Finally, you can perform the scaffolding:
 
 ```
-sga scaffold -m 200 -a contigs.astat --pe lib.fragment.400bp.de --mate lib.fragment.3kb.de --mate lib.fragment.8kb.de -o multiple.libs.scaf contigs.fa
+sga scaffold -m 200 -a contigs.astat --pe lib.fragment.400bp.de --mate lib.matepair.3kb.de --mate lib.matepair.8kb.de -o multiple.libs.scaf contigs.fa
 sga scaffold2fasta --write-unplaced -m 200 -o scaffolds.fa --use-overlap -a final-contigs.asqg.gz multiple.libs.scaf
 ```
 
