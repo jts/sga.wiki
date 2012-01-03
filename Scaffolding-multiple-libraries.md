@@ -13,7 +13,7 @@ First, create a .de file for each library using sga-bam2de.pl (located in the bi
 ```
 sga-bam2de.pl --prefix lib.fragment.400bp -n 5 -m 200 lib.fragment.400bp.bam
 sga-bam2de.pl --prefix lib.matepair.3kbp -n 5 -m 200 lib.fragment.3kbp.bam
-sga-bam2de.pl --prefix lib.fragment.8kbp -n 5 -m 200 lib.fragment.8kbp.bam
+sga-bam2de.pl --prefix lib.matepair.8kbp -n 5 -m 200 lib.fragment.8kbp.bam
 ```
 
 The `-n 5` parameter indicates 5 read pairs are required to create a contig-contig link. `-m 200` indicates that only contigs at least 200bp in length will be scaffolded.
