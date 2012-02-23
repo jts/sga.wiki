@@ -24,7 +24,7 @@
 
     See [here](https://github.com/jts/sga/wiki/Scaffolding-multiple-libraries)
 
-7. ** What parameters should I tune to improve my assembly? **
+7. **What parameters should I tune to improve my assembly?**
 
     See [here](https://github.com/jts/sga/wiki/Parameter-tuning)
 
