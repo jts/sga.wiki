@@ -14,7 +14,7 @@
 
 4. **I want to assemble a very large genome. How do I efficiently index the reads?**
 
-    See this [page](https://github.com/jts/sga/wiki/Distributed-construction-of-an-FM-index-from-multiple-input-files) which describes the construction algorithm for large data sets. See the [example human genome assembly] (https://github.com/jts/sga/blob/master/src/examples/sga-human-NA12878.txt) for a complete pipeline that can be run on a compute cluster.
+    See this [page](https://github.com/jts/sga/wiki/Indexing-large-data-sets) which describes the construction algorithm for large data sets. See the [example human genome assembly] (https://github.com/jts/sga/blob/master/src/examples/sga-human-NA12878.txt) for a complete pipeline that can be run on a compute cluster.
 
 5. **How do I build scaffolds using multiple libraries?**
 
