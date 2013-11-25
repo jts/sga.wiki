@@ -2,7 +2,7 @@ Since v0.10.10, sga comes with a quality control and data exploration module. Th
 
 https://groups.google.com/forum/#!msg/sga-users/95dTwpJCARU/oKoq54EZqKwJ
 
-A preprint of the preqc manuscript is available about arxiv:
+A preprint of the preqc manuscript is available on the arxiv:
 
 http://arxiv.org/abs/1307.8026
 
