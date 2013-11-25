@@ -1,4 +1,4 @@
-Since v0.10.10, sga comes with a quality control and data exploration module. This module will estimate sequence coverage, per-base error rates, genome size, heterozygosity and repeat content. A full description can be found in this announcement post on the sga mailing list:
+sga comes with a quality control and data exploration module. This module will estimate sequence coverage, per-base error rates, genome size, heterozygosity and repeat content. A full description can be found in this announcement post on the sga mailing list:
 
 https://groups.google.com/forum/#!msg/sga-users/95dTwpJCARU/oKoq54EZqKwJ
 
