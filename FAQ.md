@@ -26,7 +26,7 @@
 
 7. **Can I use bwa mem during scaffolding?**
 
-    Yes but you need to remove secondary alignments from the bam file. See this mailing list thread: https://groups.google.com/forum/#!topic/sga-users/lTsVuNjUa1M
+    Yes but you need to remove secondary alignments from the bam file. See [this](https://groups.google.com/forum/#!topic/sga-users/lTsVuNjUa1M) mailing list thread.
  
 8. **Where can I get further help or advice?**
 
