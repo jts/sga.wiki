@@ -24,7 +24,7 @@
 
     See [here](https://github.com/jts/sga/wiki/Parameter-tuning)
 
-7. ** Can I use bwa mem during scaffolding? **
+7. **Can I use bwa mem during scaffolding?**
 
     Yes but you need to remove secondary alignments from the bam file. See this mailing list thread: https://groups.google.com/forum/#!topic/sga-users/lTsVuNjUa1M
  
