@@ -1,6 +1,6 @@
 The ASQG format describes an assembly graph. Each line is a tab-delimited record. The first field in each record describes the record type. The three types are:
 
-1. `HT` - Header information. This record contains metadata tags for the file version (VN tag) and parameters associated with the graph (for example the minimum overlap length).
+1. `HT` - Header record. This record contains metadata tags for the file version (VN tag) and parameters associated with the graph (for example the minimum overlap length).
 2. `VT` - Vertex records. The second field contains the vertex identifier, the third field contains the sequence. Subsequent fields contain optional tags.
 3. `ED` - Edge description records. The second field describes a pair of overlapping reads (see below). Subsequent fields contain optional tags.
 
