@@ -6,7 +6,7 @@ The ASQG format describes an assembly graph. Each line is a tab-delimited record
 
 ## Tags
 
-Record tags follow the same format as [SAM](http://samtools.sourceforge.net/SAMv1.pdf)
+Tags follow the same format as [SAM](http://samtools.sourceforge.net/SAMv1.pdf)
 
 ## Example
 
