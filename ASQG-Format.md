@@ -29,6 +29,6 @@ The second field of ED records describe an overlap between a pair of sequences. 
 6. sequence 2 overlap start (0 based)
 7. sequence 2 overlap end (inclusive)
 8. sequence 2 length
-9. sequence 2 orientation (1 for reverse with respect to sequence 1, 0 for forward)
+9. sequence 2 orientation (1 for reversed with respect to sequence 1)
 10. number of differences in overlap  (0 for perfect overlaps, which is the default).
 
