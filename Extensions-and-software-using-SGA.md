@@ -1,0 +1,2 @@
+* [A5](http://arxiv.org/abs/1401.5130) - Microbial assembly pipeline using SGA's error corrector
+* [FSG](http://arxiv.org/abs/1604.03587) - New string graph construction algorithm re-using SGA's error correction and assembly modules
